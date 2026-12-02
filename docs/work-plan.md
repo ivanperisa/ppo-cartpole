@@ -16,15 +16,17 @@ The course gives us: initial plan by Friday 6pm of week 8, coding in weeks 9-15,
 
 ## Who does what
 
-Group 22: Ivan Perisa, Ana Brihac, Teodor Serafimovski. We still need to decide who takes which row.
+Group 22: Ivan Perisa, Ana Brihac, Teodor Serafimovski. We still need to decide who takes which part.
 
 Everyone owns one part of the code and one ablation, so everyone can explain something they actually built. Every PR gets reviewed by someone else.
 
-| member | code | ablation | report |
-| --- | --- | --- | --- |
-| TODO | networks, buffer, training loop | clip range | method |
-| TODO | GAE, MC returns, tests | GAE lambda | background |
-| TODO | evaluation, logging, plots, experiment script | epochs + rollout length | setup, results, discussion |
+| part | code | ablation | report | issue |
+| --- | --- | --- | --- | --- |
+| Part 1 (owner TODO) | networks, buffer, training loop | clip range | method | #18 |
+| Part 2 (owner TODO) | GAE, MC returns, PPO loss, tests, truncation | GAE lambda + Monte Carlo | background | #19 |
+| Part 3 (owner TODO) | configs + seeding, evaluation, plots, experiment script | epochs + rollout length | setup, results, discussion | #20 |
+
+Shared stuff (setup, reading, baseline run, report, slides) is in #21. The weeks in the timeline above are a rough guide, not strict.
 
 Intro, conclusion and slides we do together.
 
