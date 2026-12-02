@@ -1,0 +1,2 @@
+base: base.yaml
+use_gae: false   # plain Monte Carlo returns instead of GAE

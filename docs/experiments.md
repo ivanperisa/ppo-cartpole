@@ -31,10 +31,13 @@ Every setting gets 5 seeds (0 to 4).
 | baseline | defaults | 5 |
 | clip range | eps = 0.1, 0.3 | 10 |
 | GAE lambda | lambda = 0.9, 0.97, 1.0 | 15 |
+| GAE vs Monte Carlo | plain MC returns (use_gae: false) | 5 |
 | epochs per rollout | K = 1, 10, 20 | 15 |
 | rollout length | T = 32, 512 | 10 |
 
-55 runs in total. CartPole is small so this should run fine on our laptops, we can split the runs between us.
+60 runs in total. CartPole is small so this should run fine on our laptops, we can split the runs between us.
+
+For the epochs and rollout length ablations the brief wants us to discuss sample efficiency vs overfitting: more epochs per rollout squeeze more out of each batch of data, but too many and the policy overfits to that one rollout (we should see it in approx KL and clip fraction going up). Same tradeoff the other way for rollout length.
 
 ## What we measure
 

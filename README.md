@@ -7,7 +7,7 @@ Our group project for Introduction to Deep Learning (192.151, TU Wien, WS 2026).
 - write PPO from scratch (actor + critic, GAE, clipped loss, value loss, entropy bonus, minibatch updates over several epochs)
 - get it to solve CartPole. Max return is 500 (episodes get cut off at 500 steps). We count a run as successful if the trained policy averages at least 475 over 100 episodes, that's our own threshold
 - run everything with 5 seeds and report mean and std
-- try a few ablations: clip range eps (0.1 / 0.2 / 0.3), GAE lambda (0.9 / 0.95 / 0.97, and 1.0 which is basically Monte Carlo), and number of epochs / rollout length
+- try a few ablations: clip range eps (0.1 / 0.2 / 0.3), GAE lambda (0.9 / 0.95 / 0.97 and 1.0) plus a comparison with plain Monte Carlo returns, and number of epochs / rollout length
 
 ## Folder structure
 
@@ -71,6 +71,6 @@ pytest
 - Schulman et al. 2017, Proximal Policy Optimization Algorithms, https://arxiv.org/abs/1707.06347
 - Schulman et al. 2015, High-Dimensional Continuous Control Using Generalized Advantage Estimation, https://arxiv.org/abs/1506.02438
 - Sutton & Barto 2018, Reinforcement Learning: An Introduction (2nd ed.), http://incompleteideas.net/book/the-book-2nd.html
-- Gymnasium CartPole: https://gymnasium.farama.org/environments/classic_control/cart_pole/
+- Gymnasium CartPole: https://gymnasium.farama.org/environments/classic_control/cart_pole/ (the brief links the old gymlibrary.dev docs, Gymnasium is the maintained version)
 - Spinning Up PPO: https://spinningup.openai.com/en/latest/algorithms/ppo.html
 - Stable-Baselines3 (https://github.com/DLR-RM/stable-baselines3) and CleanRL (https://github.com/vwxyzjn/cleanrl), we only use these to compare our results, not to copy code
