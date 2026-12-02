@@ -1,0 +1,20 @@
+# baseline config, based on the CleanRL CartPole defaults
+env_id: CartPole-v1
+total_timesteps: 500000
+num_envs: 4
+num_steps: 128          # rollout length T per env
+gamma: 0.99
+gae_lambda: 0.95
+clip_eps: 0.2
+update_epochs: 4        # K
+num_minibatches: 4
+learning_rate: 2.5e-4
+anneal_lr: true
+adam_eps: 1.0e-5
+vf_coef: 0.5            # c1
+ent_coef: 0.01          # c2
+max_grad_norm: 0.5
+hidden_size: 64
+use_gae: true           # false = Monte Carlo returns
+eval_episodes: 100
+success_threshold: 475

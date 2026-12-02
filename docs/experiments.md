@@ -1,0 +1,53 @@
+# Experiments
+
+## Baseline hyperparameters
+
+We start from the CleanRL CartPole defaults (cleanrl/ppo.py) since they're known to work, and only change one thing at a time for the ablations.
+
+| hyperparameter | value |
+| --- | --- |
+| parallel envs N | 4 |
+| rollout length T (steps per env) | 128 |
+| total env steps | 500,000 |
+| gamma | 0.99 |
+| GAE lambda | 0.95 |
+| clip eps | 0.2 |
+| epochs K per rollout | 4 |
+| minibatches per epoch | 4 |
+| learning rate (Adam, eps 1e-5) | 2.5e-4, linearly decayed to 0 |
+| value coef c1 | 0.5 |
+| entropy coef c2 | 0.01 |
+| max grad norm | 0.5 |
+| network | separate actor and critic, 2 hidden layers of 64, tanh |
+
+Note: CleanRL also clips the value loss by default. We leave that out at first (it's not in the brief) and maybe try it later.
+
+## Ablations
+
+Every setting gets 5 seeds (0 to 4).
+
+| experiment | values | runs |
+| --- | --- | --- |
+| baseline | defaults | 5 |
+| clip range | eps = 0.1, 0.3 | 10 |
+| GAE lambda | lambda = 0.9, 0.97, 1.0 | 15 |
+| epochs per rollout | K = 1, 10, 20 | 15 |
+| rollout length | T = 32, 512 | 10 |
+
+55 runs in total. CartPole is small so this should run fine on our laptops, we can split the runs between us.
+
+## What we measure
+
+- final return: mean return of the trained policy over 100 episodes with greedy actions
+- success rate: fraction of seeds that reach our threshold of 475 (max possible is 500)
+- sample efficiency: env steps until the average training return over the last 100 episodes first gets above 475
+- stability: std over seeds, and whether it collapses again after solving
+
+Everything reported as mean ± std over the 5 seeds.
+
+## Plots
+
+1. baseline learning curve (return vs env steps, mean line + std band)
+2. one plot per ablation, same axes, one line per setting
+3. table with final return, success rate and steps to solve for every config
+4. training diagnostics: approx KL, clip fraction, entropy, value loss
