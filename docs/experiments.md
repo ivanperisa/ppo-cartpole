@@ -22,20 +22,23 @@ We start from the CleanRL CartPole defaults (cleanrl/ppo.py) since they're known
 
 Note: CleanRL also clips the value loss by default. We leave that out at first (it's not in the brief) and maybe try it later.
 
-## Ablations
+## Baseline
 
-Every setting gets 5 seeds (0 to 4).
+The final baseline gets 10 seeds (0 to 9). We freeze and tag the code before these runs; any later fix means rerunning them.
+
+## Ablations (bonus)
+
+We only run these after the final baseline results are done (see #26). Every setting gets 5 seeds (0 to 4).
 
 | experiment | values | runs |
 | --- | --- | --- |
-| baseline | defaults | 5 |
 | clip range | eps = 0.1, 0.3 | 10 |
 | GAE lambda | lambda = 0.9, 0.97, 1.0 | 15 |
 | GAE vs Monte Carlo | plain MC returns (use_gae: false) | 5 |
 | epochs per rollout | K = 1, 10, 20 | 15 |
 | rollout length | T = 32, 512 | 10 |
 
-60 runs in total. CartPole is small so this should run fine on our laptops, we can split the runs between us.
+10 baseline runs plus 55 ablation runs, 65 in total. CartPole is small so this should run fine on our laptops. Each of us runs the ablation for the part we built: A clip range, B GAE lambda + Monte Carlo, C epochs and rollout length.
 
 For the epochs and rollout length ablations the brief wants us to discuss sample efficiency vs overfitting: more epochs per rollout squeeze more out of each batch of data, but too many and the policy overfits to that one rollout (we should see it in approx KL and clip fraction going up). Same tradeoff the other way for rollout length.
 
@@ -46,7 +49,7 @@ For the epochs and rollout length ablations the brief wants us to discuss sample
 - sample efficiency: env steps until the average training return over the last 100 episodes first gets above 475
 - stability: std over seeds, and whether it collapses again after solving
 
-Everything reported as mean ± std over the 5 seeds.
+Everything reported as mean ± std over the seeds (10 for the baseline, 5 for each ablation setting).
 
 ## Plots
 
