@@ -18,21 +18,21 @@ The weeks are a rough guide, not strict. The Christmas break falls in Phase 1 on
 
 ## Who does what
 
-Group 22: Ivan Perisa, Ana Brihac, Teodor Serafimovski. We still need to decide who takes which part.
+Group 22: Teodor Serafimovski (A), Ana Brihac (B), Ivan Perisa (C).
 
 Everyone owns one part of PPO plus one part of the infrastructure, so everyone can explain something they actually built. `train.py` we write together.
 
 | person | profile | PPO part | infrastructure | issues |
 | --- | --- | --- | --- | --- |
-| A, policy side (owner TODO) | theory-minded, likes the math | actor, action sampling, clipped loss, entropy bonus | evaluation, model save/load | #18: #3, #6, #24 |
-| B, data side (owner TODO) | careful, methodical | rollout collection, terminated vs truncated, GAE + MC returns | config loading, seeding, multi-seed runs | #19: #23, #5, #9 |
-| C, critic and optimization (owner TODO) | practical, likes PyTorch training and debugging | critic, value loss, update loop, health metrics (approx KL, clip fraction, explained variance) | plots, leads the final runs | #20: #22, #6, #7, #10 |
+| A, policy side: Teodor (@TeodorS27) | theory-minded, likes the math | actor, action sampling, clipped loss, entropy bonus | evaluation, model save/load | #18: #3, #6, #24 |
+| B, data side: Ana (@ana-brihac) | careful, methodical | rollout collection, terminated vs truncated, GAE + MC returns | config loading, seeding, multi-seed runs | #19: #23, #5, #9 |
+| C, critic and optimization: Ivan (@ivanperisa) | practical, likes PyTorch training and debugging | critic, value loss, update loop, health metrics (approx KL, clip fraction, explained variance) | plots, leads the final runs | #20: #22, #6, #7, #10 |
 | all | | `train.py` (#25) | | #21 |
 
 So nobody only knows their own part:
 
 - teach-back: when a part works, its owner explains it to the other two (about 15 min)
-- rotating code review: A reviews B's PRs, B reviews C's, C reviews A's
+- rotating code review: Teodor reviews Ana's PRs, Ana reviews Ivan's, Ivan reviews Teodor's
 - debugging in Phase 2 we do together
 
 ## Report and presentation
