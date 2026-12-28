@@ -6,8 +6,8 @@ Our group project for Introduction to Deep Learning (192.151, TU Wien, WS 2026).
 
 - write PPO from scratch (actor + critic, GAE, clipped loss, value loss, entropy bonus, minibatch updates over several epochs)
 - get it to solve CartPole. Max return is 500 (episodes get cut off at 500 steps). We count a run as successful if the trained policy averages at least 475 over 100 episodes, that's our own threshold
-- run everything with 5 seeds and report mean and std
-- try a few ablations: clip range eps (0.1 / 0.2 / 0.3), GAE lambda (0.9 / 0.95 / 0.97 and 1.0) plus a comparison with plain Monte Carlo returns, and number of epochs / rollout length
+- run the final baseline with 10 seeds and report mean and std
+- if there's time after the baseline is done, try a few ablations (5 seeds each): clip range eps (0.1 / 0.2 / 0.3), GAE lambda (0.9 / 0.95 / 0.97 and 1.0) plus a comparison with plain Monte Carlo returns, and number of epochs / rollout length
 
 ## Folder structure
 
@@ -49,7 +49,7 @@ python train.py --config configs/base.yaml --seed 0
 # evaluate a trained model (100 episodes, greedy actions)
 python evaluate.py --checkpoint results/runs/base_seed0/model.pt --episodes 100
 
-# run all experiments (every config, seeds 0-4)
+# run all experiments (base.yaml with seeds 0-9, every ablation config with seeds 0-4)
 bash run_experiments.sh
 
 # make the plots
@@ -63,7 +63,7 @@ pytest
 
 - [docs/theory.md](docs/theory.md) - our notes on policy gradients, GAE and PPO
 - [docs/experiments.md](docs/experiments.md) - hyperparameters, ablations, what we measure
-- [docs/work-plan.md](docs/work-plan.md) - timeline and who does what
+- [docs/work-plan.md](docs/work-plan.md) - timeline, who does what, report split
 - [docs/contributing.md](docs/contributing.md) - how we use git
 
 ## References
